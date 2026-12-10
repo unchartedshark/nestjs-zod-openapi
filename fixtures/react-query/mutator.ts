@@ -17,11 +17,11 @@ const wire = {
 export function useCustomInstance() {
   return async <S extends ZodType>(
     _url: string,
-    options: RequestInit & { schema?: S },
+    options?: RequestInit & { schema?: S },
   ): Promise<output<S>> => {
-    const data: unknown = options.headers && new Headers(options.headers).has('x-invalid-date')
+    const data: unknown = options?.headers && new Headers(options.headers).has('x-invalid-date')
       ? { ...wire, users: [{ ...wire.users[0], createdAt: 'invalid' }] }
       : wire;
-    return options.schema ? options.schema.parse(data) : data as output<S>;
+    return options?.schema ? options.schema.parse(data) : data as output<S>;
   };
 }
