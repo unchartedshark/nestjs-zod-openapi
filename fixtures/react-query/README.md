@@ -1,21 +1,23 @@
-# Orval React Query response output contract
+# Orval React Query output contract
 
-This fixture uses the real NestJS OpenAPI document and Orval's generated
-React Query client. It tests the type of the default hook result without casts,
-then runs the generated request against an injected Fetch implementation.
+One frontend generation config, pinned to Orval 8.52.0. Uses the real
+NestJS OpenAPI document and a hook-based, schema-inferred mutator.
 
-The transport injection uses `override.fetch.useRuntimeFetcher`, not
-`override.mutator`. This lets Orval own response parsing and output typing.
-In a Next.js app the injected fetch can be obtained from the request-scoped
-cookie context, then passed to the generated hook as `{ fetcher }`.
+The compile-time tests assert that generated regular and Suspense hooks
+and the underlying request infer the exact Zod output, including Date.
+The runtime test renders the hook under a React context, verifies the
+fixture cookie reaches the transport, and exercises date parsing and
+invalid date rejection. Base64 in the fixture is not production encryption.
 
-Run from the repository root after npm ci:
+Run from the repository root:
 
 ```sh
+npm ci
 npm run generate
 npm install --prefix fixtures/react-query --no-package-lock
 npm run verify --prefix fixtures/react-query
 ```
 
-The fixture dependencies are intentionally separate from the Nest server.
-CI installs them separately; the fixture currently has no lockfile.
+The root generation config exercises independent backend/fetch contracts;
+the frontend fixture uses only one generation pass. Its dependencies are
+separate from the Nest server and currently do not have a lockfile.
