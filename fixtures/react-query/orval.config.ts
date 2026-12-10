@@ -12,7 +12,7 @@ export default defineConfig({
       override: {
         useDates: true,
         zod: {
-          coerce: { response: ['date'] },
+          coerce: { body: ['date'], response: ['date'] },
           generateReusableSchemas: true,
         },
         fetch: {
