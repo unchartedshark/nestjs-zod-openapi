@@ -13,6 +13,30 @@ import { useProblemMediaType } from './problems/problem-openapi.js';
 const OPENAPI_VERSION = '3.2.0';
 
 /**
+ * Publish standard date formats without Zod's implementation regex.
+ * The runtime codec still validates/serializes dates independently.
+ * A regex on a date-time schema is incompatible with Orval date coercion.
+ */
+function removeDatePatterns(value: unknown): void {
+  if (value === null || typeof value !== 'object') return;
+
+  if (Array.isArray(value)) {
+    value.forEach(removeDatePatterns);
+    return;
+  }
+
+  const schema = value as Record<string, unknown>;
+  if (
+    schema.type === 'string' &&
+    (schema.format === 'date-time' || schema.format === 'date')
+  ) {
+    delete schema.pattern;
+  }
+
+  Object.values(schema).forEach(removeDatePatterns);
+}
+
+/**
  * Builds the OpenAPI specification from the application's controllers.
  *
  * With Zod 4.2+, NestJS Swagger reads the Standard JSON Schema extension
@@ -43,6 +67,7 @@ export function createOpenApiDocument(app: INestApplication) {
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
+  removeDatePatterns(document);
   useProblemMediaType(document);
   return document;
 }
