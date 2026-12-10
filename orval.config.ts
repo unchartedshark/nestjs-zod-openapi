@@ -16,4 +16,18 @@ export default defineConfig({
       },
     },
   },
+  dateCoercion: {
+    input: { target: './openapi.json' },
+    output: {
+      target: './src/generated/date-coercion.ts',
+      client: 'zod',
+      override: {
+        useDates: true,
+        zod: {
+          coerce: { response: ['date'] },
+          generateReusableSchemas: true,
+        },
+      },
+    },
+  },
 });
