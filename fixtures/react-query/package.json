@@ -8,6 +8,6 @@
     "react": "^19.2.0"
   },
   "scripts": {
-    "verify": "orval --config orval.config.ts && tsc --noEmit -p tsconfig.json && tsx contract.ts"
+    "verify": "orval --config orval.config.ts && cat generated-mutator/users/users.ts && tsc --noEmit -p tsconfig.json && tsx contract.ts"
   }
 }
