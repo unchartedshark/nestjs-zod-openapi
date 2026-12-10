@@ -32,6 +32,10 @@ jobs:
         run: npm run typecheck
       - name: Verify REST, QUERY, GraphQL and generated contracts
         run: npm test
+      - name: Install React Query fixture dependencies
+        run: npm install --prefix fixtures/react-query --no-package-lock --no-audit --no-fund
+      - name: Verify generated React Query output types and runtime coercion
+        run: npm run verify --prefix fixtures/react-query
       - name: Compile production app
         run: npm run build
       - name: Upload OpenAPI for diagnostics
