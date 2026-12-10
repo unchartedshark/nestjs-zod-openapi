@@ -21,9 +21,17 @@ export default defineConfig({
           runtimeValidation: true,
           useRuntimeFetcher: true,
         },
+        operations: {
+          searchUsers: {
+            query: {
+              useQuery: true,
+              useMutation: false,
+              useSuspenseQuery: true,
+            },
+          },
+        },
         query: {
           version: 5,
-          isQuery: (_, verb) => verb === 'get' || verb === 'query',
           useSuspenseQuery: true,
         },
       },
