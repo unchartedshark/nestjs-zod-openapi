@@ -22,9 +22,11 @@ describe('shared Date -> ISO datetime codec', () => {
   });
 
   it('describes the response as a formatted JSON string for Swagger and Orval', () => {
-    expect(z.toJSONSchema(DateTimeSchema)).toMatchObject({
+    const schema = z.toJSONSchema(DateTimeSchema);
+    expect(schema).toMatchObject({
       type: 'string',
       format: 'date-time',
     });
+    expect(schema).not.toHaveProperty('pattern');
   });
 });

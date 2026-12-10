@@ -13,7 +13,9 @@ import { z } from 'zod';
  */
 export const DateTimeSchema = z.codec(
   z.date(),
-  z.iso.datetime(),
+  // Zod's documented metadata override changes only the JSON Schema.
+  // The runtime codec still enforces UTC ISO datetimes.
+  z.iso.datetime().meta({ pattern: undefined }),
   {
     decode: (date) => date.toISOString(),
     encode: (isoDateTime) => new Date(isoDateTime),
