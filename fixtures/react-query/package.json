@@ -1,0 +1,13 @@
+{
+  "name": "orval-react-query-contract",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@tanstack/react-query": "^5.90.0",
+    "@types/react": "^19.2.0",
+    "react": "^19.2.0"
+  },
+  "scripts": {
+    "verify": "orval --config orval.config.ts && tsc --noEmit -p tsconfig.json && tsx contract.ts"
+  }
+}
