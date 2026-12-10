@@ -6,9 +6,11 @@
     "@tanstack/react-query": "^5.90.0",
     "@types/react": "^19.2.0",
     "react": "^19.2.0",
-    "orval": "8.52.0"
+    "orval": "8.52.0",
+    "react-dom": "^19.2.0",
+    "@types/react-dom": "^19.2.0"
   },
   "scripts": {
-    "verify": "orval --config orval.config.ts && cat generated-mutator/users/users.ts && tsc --noEmit -p tsconfig.json && tsx contract.ts"
+    "verify": "orval --config orval.config.ts && cat generated/users/users.ts && tsc --noEmit -p tsconfig.json && tsx contract.ts"
   }
 }
