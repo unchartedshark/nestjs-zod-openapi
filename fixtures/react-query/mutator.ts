@@ -1,27 +1,33 @@
+import { createContext, useContext } from 'react';
 import type { ZodType, output } from 'zod';
 
 export type ErrorType<T> = T;
 export type BodyType<T> = T;
+export type RequestOptions<S extends ZodType = ZodType> = RequestInit & { schema?: S };
 
-const wire = {
-  total: 1,
-  users: [{
-    id: '00000000-0000-4000-8000-000000000001',
-    email: 'alice@example.test',
-    displayName: 'Alice',
-    role: 'admin',
-    createdAt: '2026-10-01T12:00:00.000Z',
-  }],
-};
+export const TransportContext = createContext<{
+  cloakedCookie: string;
+  fetcher: typeof fetch;
+}>({ cloakedCookie: '', fetcher: fetch });
 
 export function useCustomInstance() {
+  const { cloakedCookie, fetcher } = useContext(TransportContext);
+
   return async <S extends ZodType>(
-    _url: string,
-    options?: RequestInit & { schema?: S },
+    url: string,
+    options?: RequestOptions<S>,
   ): Promise<output<S>> => {
-    const data: unknown = options?.headers && new Headers(options.headers).has('x-invalid-date')
-      ? { ...wire, users: [{ ...wire.users[0], createdAt: 'invalid' }] }
-      : wire;
-    return options?.schema ? options.schema.parse(data) : data as output<S>;
+    const { schema, ...init } = options ?? {};
+    const headers = new Headers(init.headers);
+    if (typeof window === 'undefined' && cloakedCookie) {
+      // Fixture only: simulate uncloak; production uses the existing uncloak helper.
+      headers.set('Cookie', Buffer.from(cloakedCookie, 'base64').toString('utf8'));
+    }
+    const response = await fetcher(new URL(url, 'https://api.example.test'), {
+      ...init, headers, credentials: 'include',
+    });
+    const data: unknown = await response.json();
+    if (!response.ok) throw data;
+    return schema ? schema.parse(data) : data as output<S>;
   };
 }
