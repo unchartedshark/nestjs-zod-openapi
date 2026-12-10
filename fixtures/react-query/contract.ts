@@ -54,3 +54,14 @@ await assert.rejects(
 );
 
 console.log('Generated HTTP QUERY hook has Date output types; actual response coercion and invalid date rejection passed.');
+
+import { useSearchUsers as useMutatorSearchUsers } from './generated-mutator/api';
+
+export function useMutatorTypeProbe() {
+  return useMutatorSearchUsers({ limit: 1 }).data;
+}
+
+export type MutatorDateIsDate = Assert<Equal<
+  NonNullable<ReturnType<typeof useMutatorTypeProbe>>['users'][number]['createdAt'],
+  Date
+>>;
