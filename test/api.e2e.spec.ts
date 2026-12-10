@@ -182,6 +182,7 @@ describe('HTTP & OpenAPI 3.2', () => {
       type: 'string',
       format: 'date-time',
     });
+    expect(res.body.components.schemas.User.properties.createdAt).not.toHaveProperty('pattern');
     expect(res.body.components.schemas.ValidationProblem).toBeDefined();
     expect(res.body.components.schemas.ValidationIssue).toBeDefined();
     expect(res.body.paths['/users/{id}'].get.responses['404'].content['application/problem+json'].schema.$ref)
